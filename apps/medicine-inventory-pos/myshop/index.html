@@ -58,6 +58,7 @@ const SB=(function(){
   })();
   return api;
 })();
+if(SB.on)document.documentElement.classList.add('desk');
 const LS={
   getItem:k=>SB.isSecret(k)?(SB.secretGet(k)||null):RAW.getItem('myshop.'+k),
   setItem:(k,v)=>{if(SB.isSecret(k)){SB.secretSet(k,v);return;}RAW.setItem('myshop.'+k,v);SB.mirrorLS(k,v);},
@@ -529,7 +530,8 @@ html[data-vivid="p"][data-theme=dark] #pg-dash .al.s{background:#0f2a20;color:#c
 html[data-vivid="p"] #pg-dash .al b{color:inherit;}
 html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px;}
 </style>
-<style id="homePro">
+<style id="homePro">html.desk #pwaBanner,html.desk #iosBanner{display:none!important}
+
 /* ===== Home dashboard rows + Business Configuration ===== */
 .pgreet{display:block;grid-column:1/-1;margin:14px 0 12px;}
 #pg-dash .pgreet h1{font-size:22px;}
