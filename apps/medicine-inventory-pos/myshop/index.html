@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" translate="no" class="notranslate" data-theme="light" data-vivid="p">
+<html lang="en" translate="no" class="notranslate" data-theme="light" data-vivid="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -434,7 +434,7 @@ html[data-vivid="1"][data-theme=dark] #pg-dash .al.s{background:#073d27;color:#c
 #homeCols{margin-bottom:calc(var(--NAV) + 10px);}
 [data-theme=dark] #homeCols > div[style*="background:#fff"]{background:var(--CARD)!important;border-color:var(--BD)!important;}
 .pgreet{display:none;}
-/* ===== Premium green theme (default) ===== */
+/* ===== Premium green theme (optional) ===== */
 html[data-vivid="p"]{--P:#247653;--P2:#2d8a63;--PD:#123C32;--PL:#e4f1ea;--PLL:#f1f7f4;--BG:#F5F7F6;--TX:#172B25;--TXM:#44564f;--TXL:#5f6f68;--BD:#E7ECE9;--GRN:#247653;--GRNL:#edf7f2;--SH:0 1px 2px rgba(18,60,50,.06),0 4px 14px rgba(18,60,50,.05);}
 html[data-vivid="p"][data-theme=dark]{--P:#39A879;--P2:#39A879;--PL:#143229;--PLL:#0f1a16;--BG:#0b1411;--CARD:#111f1a;--BD:#243730;--TX:#e8f1ed;--TXM:#b2c2bb;--TXL:#9aaba3;--GRNL:#0f2a20;--GRN:#3fb27f;}
 html[data-vivid="p"] .hd{background:linear-gradient(120deg,#123C32 0%,#1a5242 100%)!important;box-shadow:0 2px 12px rgba(18,60,50,.28)!important;border-bottom:2px solid #39A879!important;}
@@ -5862,7 +5862,7 @@ printViaIframe=function(html){
 };
 /* Font size */
 function applyVivid(){
-  var v=LS.getItem('vivid');document.documentElement.setAttribute('data-vivid',(v==='0'||v==='1')?v:'p');
+  var v=LS.getItem('vivid');document.documentElement.setAttribute('data-vivid',(v==='0'||v==='p')?v:'1');
 }
 function applyFontScale(){
   var z=parseInt(LS.getItem('fontScale')||'100',10);
@@ -5875,10 +5875,10 @@ document.addEventListener('DOMContentLoaded',function(){
     set.insertAdjacentHTML('beforeend','<div id="_uiCard" class="card" style="margin-top:10px;"><div class="ct">🖨️ Print & 🔠 Text size</div>'
       +'<label class="fl">Print size</label><select class="fs" id="_printW" style="margin-bottom:8px;"><option value="">Standard (A4/Mobile)</option><option value="58">Thermal 58mm</option><option value="80">Thermal 80mm</option></select>'
       +'<label class="fl">Text size</label><select class="fs" id="_fontScale"><option value="100">Normal</option><option value="110">Slightly large (110%)</option><option value="125">Large (125%)</option><option value="140">Extra large (140%)</option></select>'
-      +'<label class="fl" style="margin-top:8px;">Home colors</label><select class="fs" id="_vivid"><option value="p">Premium green (default)</option><option value="1">Vivid (bright LED screens)</option><option value="0">Soft (original)</option></select></div>');
+      +'<label class="fl" style="margin-top:8px;">Home colors</label><select class="fs" id="_vivid"><option value="1">Vivid (bright LED screens, default)</option><option value="p">Premium green</option><option value="0">Soft (original)</option></select></div>');
     var pw=document.getElementById('_printW'),fs=document.getElementById('_fontScale');
     pw.value=LS.getItem('printW')||'';fs.value=LS.getItem('fontScale')||'100';
-    var vv=document.getElementById('_vivid');vv.value=(LS.getItem('vivid')==='0'||LS.getItem('vivid')==='1')?LS.getItem('vivid'):'p';
+    var vv=document.getElementById('_vivid');vv.value=(LS.getItem('vivid')==='0'||LS.getItem('vivid')==='p')?LS.getItem('vivid'):'1';
     vv.addEventListener('change',function(){LS.setItem('vivid',vv.value);applyVivid();toast('✅ Home colors changed');});
     pw.addEventListener('change',function(){LS.setItem('printW',pw.value);toast('✅ Print size saved');});
     fs.addEventListener('change',function(){LS.setItem('fontScale',fs.value);applyFontScale();toast('✅ Text size changed');});
