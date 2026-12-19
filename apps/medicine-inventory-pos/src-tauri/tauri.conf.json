@@ -6,8 +6,8 @@
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "pnpm build",
-    "frontendDist": "../dist"
+    "beforeBuildCommand": "",
+    "frontendDist": "../myshop"
   },
   "app": {
     "windows": [
@@ -23,7 +23,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://localhost:5173; img-src 'self' asset: data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:;"
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: asset:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://api.anthropic.com; frame-src 'self' blob:; object-src 'none'"
     }
   },
   "bundle": {
@@ -37,7 +37,7 @@
       "icons/icon.ico"
     ],
     "category": "Business",
-    "shortDescription": "Offline pharmacy management and point of sale",
-    "longDescription": "MY SHOP is a local-first pharmacy management app for point of sale, medicine inventory, and purchasing."
+    "shortDescription": "Shop billing, stock, accounts and staff management",
+    "longDescription": "MY SHOP is a local-first shop management app for billing, stock, purchases, accounts, staff and quotations."
   }
 }
