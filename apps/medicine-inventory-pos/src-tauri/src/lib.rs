@@ -26,6 +26,7 @@ mod expenses;
 mod financial_reports;
 mod purchase_management;
 mod reads;
+mod shop_store;
 pub(crate) use purchase_management::PurchaseRequest;
 #[cfg(test)]
 pub(crate) use purchase_management::{record_purchase, PurchaseItemRequest};
@@ -6170,7 +6171,11 @@ pub fn run() {
             purchase_management::add_purchase_attachment,
             purchase_management::get_purchase_attachment_path,
             create_database_backup,
-            restore_database_backup
+            restore_database_backup,
+            shop_store::shop_store_put,
+            shop_store::shop_store_get,
+            shop_store::shop_store_delete,
+            shop_store::shop_store_list
     ]);
 
     #[cfg(not(debug_assertions))]
@@ -6232,7 +6237,11 @@ pub fn run() {
         purchase_management::add_purchase_attachment,
         purchase_management::get_purchase_attachment_path,
         create_database_backup,
-        restore_database_backup
+        restore_database_backup,
+        shop_store::shop_store_put,
+        shop_store::shop_store_get,
+        shop_store::shop_store_delete,
+        shop_store::shop_store_list
     ]);
 
     builder
