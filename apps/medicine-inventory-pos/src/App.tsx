@@ -103,7 +103,7 @@ export default function App() {
             <img src="./my-medical-mark.png" alt="" aria-hidden="true" />
           </span>
           <span className="brand-text">
-            <strong>MY <span>MEDICAL</span></strong>
+            <strong>MY <span>SHOP</span></strong>
             <small>PHARMACY MANAGEMENT</small>
           </span>
         </div>

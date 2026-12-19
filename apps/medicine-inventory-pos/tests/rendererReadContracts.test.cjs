@@ -164,18 +164,18 @@ describe("medicine import template download", () => {
     assert.deepEqual(backupServiceState.invocations, []);
     assert.equal(
       backupServiceState.saveOptions.defaultPath,
-      "MY-MEDICAL-Medicine-Import-Template.xlsx",
+      "MY-SHOP-Medicine-Import-Template.xlsx",
     );
     assert.deepEqual(backupServiceState.saveOptions.filters, [
       { name: "Excel workbook", extensions: ["xlsx"] },
     ]);
 
-    backupServiceState.saveSelection = "/local/my-medical-medicine-import-template.xlsx";
+    backupServiceState.saveSelection = "/local/my-shop-medicine-import-template.xlsx";
     assert.equal(await downloadMedicineImportTemplate(), true);
     assert.equal(backupServiceState.invocations[0].command, "save_medicine_import_template");
     assert.equal(
       backupServiceState.invocations[0].args.destinationPath,
-      "/local/my-medical-medicine-import-template.xlsx",
+      "/local/my-shop-medicine-import-template.xlsx",
     );
     assert.ok(Array.isArray(backupServiceState.invocations[0].args.workbookBytes));
     assert.deepEqual(
@@ -301,15 +301,15 @@ describe("local complete backup and restore service", () => {
   it("uses a local .zip save, supports .zip and legacy .db restore, and handles cancellation", async () => {
     assert.equal(await selectBackupDestination(), null);
     assert.deepEqual(backupServiceState.saveOptions.filters, [
-      { name: "MY MEDICAL complete backup", extensions: ["zip"] },
+      { name: "MY SHOP complete backup", extensions: ["zip"] },
     ]);
-    assert.match(backupServiceState.saveOptions.defaultPath, /^my-medical-backup-.*\.zip$/);
+    assert.match(backupServiceState.saveOptions.defaultPath, /^my-shop-backup-.*\.zip$/);
 
     assert.equal(await selectRestoreSource(), null);
     assert.equal(backupServiceState.openOptions.directory, false);
     assert.equal(backupServiceState.openOptions.multiple, false);
     assert.deepEqual(backupServiceState.openOptions.filters, [
-      { name: "MY MEDICAL backups", extensions: ["zip", "db"] },
+      { name: "MY SHOP backups", extensions: ["zip", "db"] },
     ]);
     backupServiceState.openSelection = "/local/complete-backup.zip";
     assert.equal(await selectRestoreSource(), "/local/complete-backup.zip");
@@ -1594,7 +1594,7 @@ describe("expense and financial report surfaces", () => {
     try {
       const range = { startDate: "2025-03-10", endDate: "2025-03-12" };
       const settings = {
-        pharmacy_name: "MY MEDICAL",
+        pharmacy_name: "MY SHOP",
         address: "",
         contact_number: "",
         drug_license_number: "",
@@ -1636,7 +1636,7 @@ describe("expense and financial report surfaces", () => {
         },
       };
       await exportFinancialReportExcel(report, settings);
-      assert.equal(downloadedFilename, "my-medical-expenses-2025-03-10-to-2025-03-12.xlsx");
+      assert.equal(downloadedFilename, "my-shop-expenses-2025-03-10-to-2025-03-12.xlsx");
       assert.ok(downloadedBlob instanceof Blob);
 
       const workbook = new ExcelJS.Workbook();
@@ -1678,7 +1678,7 @@ describe("expense and financial report surfaces", () => {
       await exportFinancialReportExcel(financialReport, settings);
       assert.equal(
         downloadedFilename,
-        "my-medical-financial_summary-2025-03-10-to-2025-03-12.xlsx",
+        "my-shop-financial_summary-2025-03-10-to-2025-03-12.xlsx",
       );
       const financialWorkbook = new ExcelJS.Workbook();
       await financialWorkbook.xlsx.load(await downloadedBlob.arrayBuffer());

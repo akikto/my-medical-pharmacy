@@ -26,6 +26,7 @@ mod expenses;
 mod financial_reports;
 mod purchase_management;
 mod reads;
+mod shop_store;
 pub(crate) use purchase_management::PurchaseRequest;
 #[cfg(test)]
 pub(crate) use purchase_management::{record_purchase, PurchaseItemRequest};
@@ -1202,7 +1203,7 @@ fn validate_backup_database(database_path: &Path) -> Result<(), String> {
             .map_err(|error| format!("Could not validate the backup's {table} table: {error}"))?;
         if !exists {
             return Err(format!(
-                "The selected file is not a MY MEDICAL backup: {table} is missing."
+                "The selected file is not a MY SHOP backup: {table} is missing."
             ));
         }
     }
@@ -1220,7 +1221,7 @@ fn validate_backup_database(database_path: &Path) -> Result<(), String> {
         results
     };
     if versions.is_empty() {
-        return Err("The selected database has no MY MEDICAL migration history.".to_owned());
+        return Err("The selected database has no MY SHOP migration history.".to_owned());
     }
     for (index, version) in versions.iter().enumerate() {
         if *version != index as i64 + 1 {
@@ -1232,7 +1233,7 @@ fn validate_backup_database(database_path: &Path) -> Result<(), String> {
         .expect("validated non-empty migration history");
     if version > LATEST_DATABASE_VERSION {
         return Err(format!(
-            "This backup was created by a newer MY MEDICAL database version ({version})."
+            "This backup was created by a newer MY SHOP database version ({version})."
         ));
     }
 
@@ -1745,7 +1746,7 @@ fn selected_backup_format(path: &Path) -> Result<BackupSourceFormat, String> {
         Some(extension) if extension.eq_ignore_ascii_case("db") => {
             Ok(BackupSourceFormat::LegacyDatabaseOnly)
         }
-        _ => Err("Choose a MY MEDICAL complete .zip backup or legacy .db backup.".to_owned()),
+        _ => Err("Choose a MY SHOP complete .zip backup or legacy .db backup.".to_owned()),
     }
 }
 
@@ -2501,7 +2502,7 @@ fn open_receipt_print_window(
             format!("index.html?receiptPrint={invoice_no}&receiptWidth={paper_width}").into(),
         ),
     )
-    .title("MY MEDICAL — Receipt")
+    .title("MY SHOP — Receipt")
     .inner_size(760.0, 860.0)
     .center()
     .focused(true)
@@ -6170,7 +6171,11 @@ pub fn run() {
             purchase_management::add_purchase_attachment,
             purchase_management::get_purchase_attachment_path,
             create_database_backup,
-            restore_database_backup
+            restore_database_backup,
+            shop_store::shop_store_put,
+            shop_store::shop_store_get,
+            shop_store::shop_store_delete,
+            shop_store::shop_store_list
     ]);
 
     #[cfg(not(debug_assertions))]
@@ -6232,7 +6237,11 @@ pub fn run() {
         purchase_management::add_purchase_attachment,
         purchase_management::get_purchase_attachment_path,
         create_database_backup,
-        restore_database_backup
+        restore_database_backup,
+        shop_store::shop_store_put,
+        shop_store::shop_store_get,
+        shop_store::shop_store_delete,
+        shop_store::shop_store_list
     ]);
 
     builder
@@ -9427,7 +9436,7 @@ mod backup_tests {
                 .unwrap_err();
         assert!(!corrupt_error.is_empty());
         assert!(
-            future_error.contains("newer MY MEDICAL database version"),
+            future_error.contains("newer MY SHOP database version"),
             "unexpected future-schema restore error: {future_error}"
         );
         assert!(incomplete_error.contains("stock_adjustments.previous_quantity"));

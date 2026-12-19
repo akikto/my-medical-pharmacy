@@ -107,7 +107,7 @@ function styleHeader(row: ExcelJS.Row): void {
 
 export async function downloadMedicineImportTemplate(): Promise<boolean> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "MY MEDICAL";
+  workbook.creator = "MY SHOP";
   workbook.subject = "Medicine master import template";
   workbook.created = new Date();
   const sheet = workbook.addWorksheet("Medicine Import", {
@@ -161,7 +161,7 @@ export async function downloadMedicineImportTemplate(): Promise<boolean> {
   });
   const bytes = await workbook.xlsx.writeBuffer();
   const destinationPath = await save({
-    defaultPath: "MY-MEDICAL-Medicine-Import-Template.xlsx",
+    defaultPath: "MY-SHOP-Medicine-Import-Template.xlsx",
     filters: [{ name: "Excel workbook", extensions: ["xlsx"] }],
   });
   if (typeof destinationPath !== "string" || destinationPath.length === 0) {
@@ -489,7 +489,7 @@ export function filterStockExportRows(
 
 export async function buildStockWorkbookBuffer(rows: StockExportRow[]): Promise<ExcelJS.Buffer> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "MY MEDICAL";
+  workbook.creator = "MY SHOP";
   workbook.subject = "Filtered local inventory stock export";
   const sheet = workbook.addWorksheet("Stock", {
     views: [{ state: "frozen", ySplit: 1 }],
@@ -551,5 +551,5 @@ export async function buildStockWorkbookBuffer(rows: StockExportRow[]): Promise<
 
 export async function downloadStockWorkbook(rows: StockExportRow[]): Promise<void> {
   const bytes = await buildStockWorkbookBuffer(rows);
-  downloadWorkbook(bytes, "my-medical-stock-export.xlsx");
+  downloadWorkbook(bytes, "my-shop-stock-export.xlsx");
 }

@@ -2,9 +2,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import type { DatabaseBackupResult, DatabaseRestoreResult } from "../types";
 
-const backupSaveFilter = [{ name: "MY MEDICAL complete backup", extensions: ["zip"] }];
+const backupSaveFilter = [{ name: "MY SHOP complete backup", extensions: ["zip"] }];
 const backupOpenFilter = [
-  { name: "MY MEDICAL backups", extensions: ["zip", "db"] },
+  { name: "MY SHOP backups", extensions: ["zip", "db"] },
 ];
 
 function localDateStamp(): string {
@@ -17,7 +17,7 @@ function localDateStamp(): string {
 
 export async function selectBackupDestination(): Promise<string | null> {
   const path = await save({
-    defaultPath: `my-medical-backup-${localDateStamp()}.zip`,
+    defaultPath: `my-shop-backup-${localDateStamp()}.zip`,
     filters: backupSaveFilter,
   });
   return typeof path === "string" && path.length > 0 ? path : null;
