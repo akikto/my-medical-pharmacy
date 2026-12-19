@@ -89,7 +89,7 @@ export function CheckoutDialog({
   const dialogRef = useRef<HTMLElement>(null);
   const upiLink =
     paymentMode === "UPI"
-      ? createUpiPaymentLink(upiId, upiDisplayName, grandTotal, "MY MEDICAL sale")
+      ? createUpiPaymentLink(upiId, upiDisplayName, grandTotal, "MY SHOP sale")
       : null;
 
   useDialogFocusTrap(dialogRef);

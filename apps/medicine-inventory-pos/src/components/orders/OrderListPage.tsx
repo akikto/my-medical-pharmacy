@@ -100,7 +100,7 @@ export function OrderListPage({ onNavigateToSuppliers }: OrderListPageProps) {
   const [reloadKey, setReloadKey] = useState(0);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [supplierError, setSupplierError] = useState<string | null>(null);
-  const [pharmacyName, setPharmacyName] = useState("MY MEDICAL");
+  const [pharmacyName, setPharmacyName] = useState("MY SHOP");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [results, setResults] = useState<MedicineSearchResult[]>([]);

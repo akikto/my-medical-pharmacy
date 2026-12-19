@@ -1,7 +1,7 @@
 [package]
 name = "medicine-inventory-pos"
 version = "0.1.0"
-description = "MY MEDICAL offline pharmacy management desktop application"
+description = "MY SHOP offline pharmacy management desktop application"
 edition = "2021"
 rust-version = "1.90"
 

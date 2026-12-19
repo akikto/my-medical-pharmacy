@@ -134,7 +134,7 @@ export function StockExportDialog({
                 data-testid="stock-export-print-content"
               >
                 <header className="stock-export-report-heading">
-                  <span>MY MEDICAL</span>
+                  <span>MY SHOP</span>
                   <h1>Stock report</h1>
                   <p>
                     {filterLabel}

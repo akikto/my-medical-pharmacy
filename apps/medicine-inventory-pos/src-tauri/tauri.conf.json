@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MY MEDICAL",
+  "productName": "MY SHOP",
   "version": "0.1.0",
   "identifier": "com.pharmadesk.offline",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "MY MEDICAL",
+        "title": "MY SHOP",
         "width": 1440,
         "height": 960,
         "minWidth": 1280,
@@ -38,6 +38,6 @@
     ],
     "category": "Business",
     "shortDescription": "Offline pharmacy management and point of sale",
-    "longDescription": "MY MEDICAL is a local-first pharmacy management app for point of sale, medicine inventory, and purchasing."
+    "longDescription": "MY SHOP is a local-first pharmacy management app for point of sale, medicine inventory, and purchasing."
   }
 }

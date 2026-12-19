@@ -331,7 +331,7 @@ fn stage_complete_backup_inner(
     let manifest_bytes = {
         let entry = archive
             .by_name(MANIFEST_ENTRY)
-            .map_err(|_| "The selected archive is missing its MY MEDICAL backup manifest.".to_owned())?;
+            .map_err(|_| "The selected archive is missing its MY SHOP backup manifest.".to_owned())?;
         let declared_size = entry.size();
         if declared_size > MAX_BACKUP_MANIFEST_BYTES {
             return Err("The backup manifest is too large to validate safely.".to_owned());
@@ -352,7 +352,7 @@ fn stage_complete_backup_inner(
         || manifest.version != BACKUP_FORMAT_VERSION
         || manifest.database_entry != DATABASE_ENTRY
     {
-        return Err("The selected archive is not a supported MY MEDICAL complete backup.".to_owned());
+        return Err("The selected archive is not a supported MY SHOP complete backup.".to_owned());
     }
     if manifest.photos.len() > MAX_BACKUP_PHOTO_COUNT {
         return Err("The complete backup lists too many medicine photos.".to_owned());

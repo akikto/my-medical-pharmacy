@@ -10,7 +10,7 @@ export function createUpiPaymentLink(
   }
   const params = new URLSearchParams({
     pa: payeeAddress,
-    pn: displayName.trim() || "MY MEDICAL",
+    pn: displayName.trim() || "MY SHOP",
     am: amount.toFixed(2),
     cu: "INR",
     tn: note.trim().slice(0, 80),

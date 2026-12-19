@@ -511,7 +511,7 @@ export function ReportsPage({ onOpenCustomerLedger }: ReportsPageProps) {
   const selectedTitle = reportTitle(reportType);
   const dateCaption = rangeLabel(visibleReport, currentRange);
   const generatedLabel = formatDateTime(new Date().toISOString());
-  const storeName = settings?.pharmacy_name.trim() || "MY MEDICAL";
+  const storeName = settings?.pharmacy_name.trim() || "MY SHOP";
 
   return (
     <section className="workspace-page reports-page" data-print-mode={printMode ?? undefined} data-testid="page-reports">
@@ -679,7 +679,7 @@ export function ReportsPage({ onOpenCustomerLedger }: ReportsPageProps) {
             <div className="report-alert-card-heading">
               <div className="report-card-title"><span className="report-heading-icon report-heading-icon--amber"><PackageSearch size={16} /></span><div><h3 id="low-stock-title">Low stock</h3><p>Below the set minimum quantity</p></div></div>
               <div className="report-actions no-print">
-                <button aria-label="Export low stock as CSV" className="report-icon-action" data-testid="button-export-low-stock-csv" onClick={() => downloadCsv("my-medical-low-stock.csv", [["Medicine", "Generic name", "Company", "Rack", "Available stock", "Minimum stock"], ...lowStock.map((item) => [item.name, item.generic_name, item.company, item.rack_location, item.available_stock, item.min_stock_alert])])} disabled={alertsLoading || Boolean(alertsError)} type="button"><ArrowDownToLine size={15} /></button>
+                <button aria-label="Export low stock as CSV" className="report-icon-action" data-testid="button-export-low-stock-csv" onClick={() => downloadCsv("my-shop-low-stock.csv", [["Medicine", "Generic name", "Company", "Rack", "Available stock", "Minimum stock"], ...lowStock.map((item) => [item.name, item.generic_name, item.company, item.rack_location, item.available_stock, item.min_stock_alert])])} disabled={alertsLoading || Boolean(alertsError)} type="button"><ArrowDownToLine size={15} /></button>
                 <button aria-label="Print low stock report" className="report-icon-action" data-testid="button-print-low-stock" onClick={() => startPrint("low-stock")} disabled={alertsLoading || Boolean(alertsError)} type="button"><Printer size={15} /></button>
               </div>
             </div>
@@ -700,7 +700,7 @@ export function ReportsPage({ onOpenCustomerLedger }: ReportsPageProps) {
               <div className="report-alert-tools no-print">
                 <label className="sr-only" htmlFor="expiry-horizon">Expiry horizon</label>
                 <select id="expiry-horizon" aria-label="Expiry horizon" className="report-horizon-select" data-testid="select-expiry-horizon" onChange={(event) => setHorizon(Number(event.target.value) as ExpiryHorizonDays)} value={horizon}><option value={30}>30 days</option><option value={60}>60 days</option><option value={90}>90 days</option></select>
-                <button aria-label="Export expiry batches as CSV" className="report-icon-action" data-testid="button-export-expiry-csv" onClick={() => downloadCsv(`my-medical-expiry-${horizon}-days.csv`, [["Medicine", "Batch", "Expiry date", "Days until expiry", "Status", "Current stock"], ...expiry.map((item) => [item.medicine_name, item.batch.batch_no, item.batch.expiry_date, item.days_until_expiry, item.status, item.batch.current_stock])])} disabled={alertsLoading || Boolean(alertsError)} type="button"><ArrowDownToLine size={15} /></button>
+                <button aria-label="Export expiry batches as CSV" className="report-icon-action" data-testid="button-export-expiry-csv" onClick={() => downloadCsv(`my-shop-expiry-${horizon}-days.csv`, [["Medicine", "Batch", "Expiry date", "Days until expiry", "Status", "Current stock"], ...expiry.map((item) => [item.medicine_name, item.batch.batch_no, item.batch.expiry_date, item.days_until_expiry, item.status, item.batch.current_stock])])} disabled={alertsLoading || Boolean(alertsError)} type="button"><ArrowDownToLine size={15} /></button>
                 <button aria-label="Print expiry batches report" className="report-icon-action" data-testid="button-print-expiry" onClick={() => startPrint("expiry")} disabled={alertsLoading || Boolean(alertsError)} type="button"><Printer size={15} /></button>
               </div>
             </div>

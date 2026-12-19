@@ -32,7 +32,7 @@ function addReportHeader(
   settings: StoreSettings,
   rangeText: string,
 ): void {
-  const pharmacyName = settings.pharmacy_name.trim() || "MY MEDICAL";
+  const pharmacyName = settings.pharmacy_name.trim() || "MY SHOP";
   sheet.addRow([pharmacyName]);
   sheet.addRow([settings.address.trim()]);
   sheet.addRow(
@@ -142,10 +142,10 @@ export async function exportFinancialReportExcel(
   settings: StoreSettings,
 ): Promise<void> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = settings.pharmacy_name.trim() || "MY MEDICAL";
+  workbook.creator = settings.pharmacy_name.trim() || "MY SHOP";
   workbook.created = new Date();
   workbook.calcProperties.fullCalcOnLoad = false;
-  const prefix = `my-medical-${safeFilename(report.reportType)}`;
+  const prefix = `my-shop-${safeFilename(report.reportType)}`;
 
   switch (report.reportType) {
     case "sales_summary": {
