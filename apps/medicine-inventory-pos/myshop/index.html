@@ -433,7 +433,6 @@ html[data-vivid="1"][data-theme=dark] #pg-dash .al.s{background:#073d27;color:#c
 @media(min-width:960px){#homeCols{grid-column:1/-1;column-count:2;column-gap:16px;}#homeCols>*{break-inside:avoid;}}
 #homeCols{margin-bottom:calc(var(--NAV) + 10px);}
 [data-theme=dark] #homeCols > div[style*="background:#fff"]{background:var(--CARD)!important;border-color:var(--BD)!important;}
-.pgreet{display:none;}
 /* ===== Premium green theme (optional) ===== */
 html[data-vivid="p"]{--P:#247653;--P2:#2d8a63;--PD:#123C32;--PL:#e4f1ea;--PLL:#f1f7f4;--BG:#F5F7F6;--TX:#172B25;--TXM:#44564f;--TXL:#5f6f68;--BD:#E7ECE9;--GRN:#247653;--GRNL:#edf7f2;--SH:0 1px 2px rgba(18,60,50,.06),0 4px 14px rgba(18,60,50,.05);}
 html[data-vivid="p"][data-theme=dark]{--P:#39A879;--P2:#39A879;--PL:#143229;--PLL:#0f1a16;--BG:#0b1411;--CARD:#111f1a;--BD:#243730;--TX:#e8f1ed;--TXM:#b2c2bb;--TXL:#9aaba3;--GRNL:#0f2a20;--GRN:#3fb27f;}
@@ -452,7 +451,6 @@ html[data-vivid="p"] .pgreet{display:block;grid-column:1/-1;margin:16px 0 0;}
 html[data-vivid="p"] #homeHero{background:linear-gradient(135deg,#123C32 0%,#247653 100%)!important;box-shadow:0 6px 20px rgba(18,60,50,.22)!important;border-radius:16px!important;}
 html[data-vivid="p"] #homeHero .goldbtn{background:#fff!important;color:#123C32!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;}
 html[data-vivid="p"] #homeHero button[onclick="openCalc()"]{background:rgba(0,0,0,.26)!important;}
-@media(min-width:960px){html[data-vivid="p"] #homeHero{grid-column:1/-1;}}
 html[data-vivid="p"] #erpStrip .tile{background:var(--CARD)!important;border:1px solid var(--BD)!important;border-left:4px solid var(--tc,#247653)!important;box-shadow:var(--SH)!important;border-radius:12px;transition:transform .12s ease,box-shadow .12s ease;}
 html[data-vivid="p"] #erpStrip .tile[onclick]:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(18,60,50,.12)!important;}
 html[data-vivid="p"] #erpStrip .tile span{color:var(--TXL)!important;font-weight:600;}
@@ -486,6 +484,110 @@ html[data-vivid="p"][data-theme=dark] #pg-dash .al.w{background:#3a2a0a;color:#f
 html[data-vivid="p"][data-theme=dark] #pg-dash .al.s{background:#0f2a20;color:#c2f5db;}
 html[data-vivid="p"] #pg-dash .al b{color:inherit;}
 html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px;}
+</style>
+<style id="homePro">
+/* ===== Home dashboard rows + Business Configuration ===== */
+.pgreet{display:block;grid-column:1/-1;margin:14px 0 12px;}
+#pg-dash .pgreet h1{font-size:22px;}
+.pcard{background:var(--CARD);border:1.5px solid var(--BD);border-radius:18px;padding:16px;box-shadow:var(--SH);min-width:0;}
+.pct{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--TX);flex-wrap:wrap;}
+.pct small{font-weight:600;font-size:12px;color:var(--TXL);}
+.pct .lnk{background:none;border:0;color:var(--P);font-weight:700;font-size:12.5px;cursor:pointer;padding:4px 2px;}
+.pct .lnk:hover{text-decoration:underline;}
+#kpiRow{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px;align-items:stretch;}
+#kpiRow #homeHero{margin:0!important;}
+.kt{border:0;border-radius:18px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:150px;cursor:pointer;text-align:left;font-family:inherit;transition:transform .12s ease;}
+.kt:hover{transform:translateY(-2px);}
+.kt:focus-visible{outline:3px solid #fff;outline-offset:-5px;}
+.kt .kl{font-size:12.5px;font-weight:700;color:#fff;}
+.kt .kv{font-family:'Poppins',sans-serif;font-size:32px;font-weight:800;line-height:1.05;color:#fff;}
+.kt .ks{font-size:12px;font-weight:600;color:#fff;}
+.kt-b{background:linear-gradient(145deg,#4338ca,#695bfe);box-shadow:0 8px 18px rgba(106,92,255,.40);}
+.kt-p{background:linear-gradient(145deg,#0369a1,#057bb7);box-shadow:0 8px 18px rgba(8,145,209,.40);}
+.kt-a{background:linear-gradient(145deg,#b91c1c,#e11d48);box-shadow:0 8px 18px rgba(225,29,72,.38);}
+#homeHero .cmp,#homeHero .cmpn{font-size:11.5px;color:#fff;font-weight:600;}
+#heroCmp{margin-top:6px;}
+.cmp{font-weight:800;font-size:13px;}.cmp.up{color:var(--GRN);}.cmp.dn{color:var(--RED);}.cmpn{font-size:12px;color:var(--TXL);}
+#dRow2,#dRow3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:14px;}
+#dRow4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:14px;}
+#salesHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+#salesTotal{font-family:'Poppins',sans-serif;font-size:26px;font-weight:800;color:var(--TX);line-height:1.1;}
+#salesRange{display:flex;gap:4px;background:var(--BG);border-radius:10px;padding:3px;}
+#salesRange button{border:0;background:transparent;color:var(--TXM);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:8px;cursor:pointer;}
+#salesRange button.on{background:var(--P);color:#fff;}
+.chsv{width:100%;height:200px;display:block;color:var(--TX);}
+.chlb{display:flex;justify-content:space-between;font-size:11.5px;color:var(--TXL);margin-top:4px;}
+.chlb span{flex:1;text-align:center;}
+#dAlertsCard #dAlerts{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:8px;}
+#dAlertsCard #dAlerts:empty::before{content:'No alerts right now. Everything looks fine.';display:block;color:var(--TXL);font-size:13px;padding:14px 4px;}
+.txh,.txr{display:grid;grid-template-columns:1.2fr 1.4fr .9fr .9fr .7fr;gap:8px;align-items:center;padding:9px 4px;font-size:13px;}
+.txh{font-size:11.5px;font-weight:800;color:var(--TXL);border-bottom:1px solid var(--BD);padding-top:2px;}
+.txr{border-bottom:1px solid var(--BD);}.txr:last-child{border-bottom:0;}
+.txi{font-weight:800;color:var(--P);word-break:break-all;}.txa{text-align:right;font-weight:800;}.txh .txa{text-align:right;}
+.txc,.txp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bdg{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:20px;display:inline-block;}
+.bdg.s{background:#dcfce7;color:#14532d;}.bdg.w{background:#ffeec2;color:#5c3300;}
+[data-theme=dark] .bdg.s{background:#073d27;color:#c2f5db;}[data-theme=dark] .bdg.w{background:#4a3200;color:#ffe3a3;}
+.txwrap{overflow-x:auto;}.txwrap>div{min-width:480px;}
+#invOv .vcw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+#invOv .vcw .vc{margin:0;}
+.catr{margin-bottom:9px;}.catn{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:4px;color:var(--TX);}
+.catn span:last-child{color:var(--TXL);font-weight:600;}
+.catb{height:8px;border-radius:6px;background:var(--BG);}.catb i{display:block;height:8px;border-radius:6px;}
+.rkr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--BD);font-size:13.5px;}.rkr:last-child{border-bottom:0;}
+.rk{width:26px;height:26px;border-radius:8px;background:var(--PL);color:var(--P);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 26px;}
+.rkn{flex:1;min-width:0;font-weight:700;display:flex;flex-direction:column;}.rkn small{font-weight:600;color:var(--TXL);font-size:12px;}
+.rkq{font-weight:800;color:var(--TXM);white-space:nowrap;}
+#dRow4 #insCard{background:var(--PLL);}
+.insb{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-bottom:8px;background:var(--CARD);border:1px solid var(--BD);border-radius:12px;padding:11px 13px;cursor:pointer;font-family:inherit;text-align:left;color:var(--TX);}
+.insb span{font-size:13px;font-weight:600;color:var(--TXM);}.insb b{font-size:16px;font-weight:800;}
+.insb:hover{border-color:var(--P);}
+.hd-search{display:none;}
+@media(min-width:960px){
+  #pg-dash.on{display:block;}
+  .hd-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:0 10px;height:38px;margin-right:6px;}
+  .hd-search input{background:transparent;border:0;outline:0;color:#fff;font-size:13.5px;width:230px;font-family:inherit;}
+  .hd-search input::placeholder{color:rgba(255,255,255,.85);}
+  .hd-new{background:#ffb000;color:#3a2400;border:0;border-radius:10px;height:38px;padding:0 16px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;}
+  .hd-new:hover{filter:brightness(1.05);}
+}
+@media(max-width:1180px){
+  #kpiRow{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #kpiRow #homeHero{grid-column:1/-1;}
+  #dRow4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:959px){
+  .hd-new{display:none;}
+  #kpiRow{gap:8px;}
+  .kt{min-height:112px;padding:10px 11px;}.kt .kv{font-size:22px;}
+  #dRow2,#dRow3,#dRow4{grid-template-columns:1fr;gap:12px;}
+  .pgreet{margin:10px 0 8px;}
+}
+.hd-bell{position:relative;}
+.hd-bell b{position:absolute;top:-5px;right:-5px;background:#e11d48;color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+/* Business Configuration card */
+#bizConfigCard .bzg,#bzFirst .bzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 12px;}
+.bzb{position:relative;display:flex;align-items:center;gap:9px;text-align:left;background:var(--CARD);color:var(--TX);border:1.5px solid var(--BD);border-radius:12px;padding:10px 11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;min-height:48px;}
+.bzb:hover{border-color:var(--P);}
+.bzb.on{border-color:var(--P);background:var(--PL);}
+.bzb .bzi{font-size:20px;}
+.bzb em{position:absolute;top:-8px;right:8px;background:var(--P);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;border-radius:10px;padding:1px 7px;}
+.bzp{background:var(--BG);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.bzt{font-size:13.5px;font-weight:800;margin-bottom:8px;color:var(--TX);}
+.bzr{margin-bottom:8px;}.bzr label{display:block;font-size:12px;font-weight:700;color:var(--TXL);margin-bottom:3px;}.bzr div{font-size:13px;}
+.bzc{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;margin:0 5px 5px 0;background:var(--PL);color:var(--P);}
+.bzc.m{background:#fff3d6;color:#7a4300;}.bzc.w{background:#e4f6ee;color:#0b5c3b;}.bzc.n{background:var(--BG);color:var(--TXL);}
+[data-theme=dark] .bzc.m{background:#3a2a0a;color:#ffe3a3;}[data-theme=dark] .bzc.w{background:#0f2a20;color:#c2f5db;}
+.bzs{font-size:12.5px;color:var(--TXM);background:var(--GRNL);border-radius:10px;padding:9px 12px;margin-bottom:10px;}
+.bzk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:10px;}
+#bzApply[disabled]{opacity:.55;cursor:default;}
+.bzfirst{max-width:640px;max-height:88vh;overflow:auto;}
+.bzfirst h2{font-size:18px;margin-bottom:6px;}.bzfirst p{font-size:13px;margin-bottom:10px;}
+/* premium theme tweaks for the new widgets */
+html[data-vivid="p"] .kt{background:var(--CARD)!important;color:var(--TX);border:1px solid var(--BD);border-left:4px solid var(--tc,#247653);box-shadow:var(--SH)!important;}
+html[data-vivid="p"] .kt .kl,html[data-vivid="p"] .kt .ks{color:var(--TXL);}html[data-vivid="p"] .kt .kv{color:var(--TX);}
+html[data-vivid="p"] .kt-b{--tc:#2563eb;}html[data-vivid="p"] .kt-p{--tc:#247653;}html[data-vivid="p"] .kt-a{--tc:#d92d20;}
+html[data-vivid="p"] #salesRange button.on{background:#247653;}
 </style>
 </head>
 <body>
@@ -531,6 +633,9 @@ html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px
     </div>
   </div>
   <div class="hd-r">
+    <form class="hd-search" onsubmit="return hdSearch(event)" role="search"><span aria-hidden="true">🔍</span><input id="hdSearch" type="search" placeholder="Search products..." aria-label="Search products" autocomplete="off"></form>
+    <button class="hd-new" type="button" onclick="goP('bill')">+ New Sale</button>
+    <button class="hd-btn hd-bell" type="button" onclick="hdBell()" aria-label="Alerts" title="Alerts">🔔<b id="hdBellCount" style="display:none">0</b></button>
     <button class="hd-btn" id="userBtn" style="display:none;" onclick="lockApp()" title="Lock or switch user"></button>
     <button class="hd-btn" onclick="toggleDark()" id="dkBtn">🌙</button>
   </div>
@@ -543,7 +648,8 @@ html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px
   <div id="oldBar" class="notebar" style="display:none;"></div>
   <div id="smpBar" style="display:none;"></div>
   <div id="homeGreet" class="pgreet"><div class="pg-crumb">Shop &nbsp;/&nbsp; <b>Overview</b></div><h1 id="pgGreetH">Welcome</h1><p id="pgGreetS"></p></div>
-  <!-- ══ HERO BANNER ══ -->
+  <!-- ══ ROW 1: sales hero + KPI tiles ══ -->
+  <div id="kpiRow">
   <div id="homeHero" style="background:linear-gradient(125deg,#01186b 0%,#0a45c4 55%,#1aa5f3 100%);border-radius:22px;padding:18px 16px 16px;margin-top:12px;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 8px 26px rgba(1,24,107,.30);">
     <!-- decorative blobs -->
     <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,.08);border-radius:50%;pointer-events:none;"></div>
@@ -556,9 +662,10 @@ html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px
         <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
           <span style="background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:11px;color:#fff;font-weight:600;">📦 <span id="st0">0</span> Products</span>
           <span style="background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:11px;color:#fff;font-weight:600;">⚠️ <span id="st2">0</span> Low stock</span>
-          <span style="background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:11px;color:#fff;font-weight:600;">📅 <span id="st3">0</span> Expiry</span>
+          <span id="heroExpPill" style="background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-size:11px;color:#fff;font-weight:600;">📅 <span id="st3">0</span> Expiry</span>
         </div>
-        <div id="st2val" style="font-size:11px;color:rgba(255,255,255,.65);margin-top:5px;"></div>
+        <div id="st2val" style="font-size:11px;color:rgba(255,255,255,.75);margin-top:5px;"></div>
+        <div id="heroCmp"></div>
       </div>
       <div style="text-align:right;">
         <div style="font-size:11px;color:rgba(255,255,255,.65);margin-bottom:2px;">Create Bill</div>
@@ -573,23 +680,11 @@ html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px
     </div>
   </div>
 
-  <div id="erpStrip"></div>
-  <!-- ══ STOCK VALUE ROW ══ -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
-    <div class="need-cost vc vc-cost" onclick="goRep('val')" style="cursor:pointer;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(16,185,129,.18);position:relative;overflow:hidden;">
-      <div style="position:absolute;bottom:-10px;right:-10px;font-size:52px;opacity:.15;">💹</div>
-      <div style="font-size:11px;color:#065f46;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Cost price</div>
-      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#064e3b;" id="stPu"><span class="cur">₹</span>0</div>
-      <div style="font-size:11px;color:#047857;margin-top:2px;font-weight:600;">Total Stock Value</div>
-    </div>
-    <div class="need-cost vc vc-sell" onclick="goRep('val')" style="cursor:pointer;background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(139,92,246,.18);position:relative;overflow:hidden;">
-      <div style="position:absolute;bottom:-10px;right:-10px;font-size:52px;opacity:.15;">💎</div>
-      <div style="font-size:11px;color:#4c1d95;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Selling price</div>
-      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#3b0764;" id="stSe"><span class="cur">₹</span>0</div>
-      <div style="font-size:11px;color:#7c3aed;margin-top:2px;font-weight:600;">Potential Revenue</div>
-    </div>
+    <button type="button" class="kt kt-b" onclick="goP('dash2')"><span class="kl">Bills today</span><span class="kv" id="kBillsV">0</span><span class="ks" id="kBillsS"></span></button>
+    <button type="button" class="kt kt-p" onclick="goP('inv')"><span class="kl" id="kProdLbl">Total products</span><span class="kv" id="kProdV">0</span><span class="ks" id="kProdS"></span></button>
+    <button type="button" class="kt kt-a" onclick="hdBell()"><span class="kl">Stock alerts</span><span class="kv" id="kAlertV">0</span><span class="ks" id="kAlertS"></span></button>
   </div>
-
+  <div id="erpStrip"></div>
   <!-- ══ QUICK ACTION BUTTONS ══ -->
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">
     <button class="qa qa-stock" onclick="goP('inv',document.querySelectorAll('.nb')[2])" style="background:#fff;border:none;border-radius:16px;padding:12px 4px;cursor:pointer;box-shadow:0 3px 12px rgba(6,182,212,.15);display:flex;flex-direction:column;align-items:center;gap:4px;">
@@ -606,12 +701,54 @@ html[data-vivid="p"] :focus-visible{outline:2px solid #39A879;outline-offset:2px
     </button>
     <button class="need-se qa qa-new" onclick="openAdd()" style="background:#fff;border:none;border-radius:16px;padding:12px 4px;cursor:pointer;box-shadow:0 3px 12px rgba(16,185,129,.15);display:flex;flex-direction:column;align-items:center;gap:4px;">
       <div style="width:38px;height:38px;background:linear-gradient(135deg,#10b981,#34d399);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;">➕</div>
-      <span style="font-size:11px;font-weight:700;color:#047857;">New Products</span>
+      <span style="font-size:11px;font-weight:700;color:#047857;" id="qaNewLbl">New Products</span>
     </button>
   </div>
 
-  <!-- ══ ALERTS ══ -->
-  <div id="dAlerts"></div>
+  <!-- ══ ROW 2: sales analytics + alerts ══ -->
+  <div id="dRow2">
+    <section class="pcard" data-hc="indigo" aria-label="Sales analytics">
+      <div id="salesHead"><div><div class="pct" style="margin-bottom:2px;">Sales analytics</div><div id="salesTotal">0</div><div id="salesCmp"></div><small id="salesTitle" style="color:var(--TXL);font-size:12px;"></small></div>
+        <div id="salesRange" role="group" aria-label="Sales period"><button type="button" data-r="today" onclick="setDRange('today')">Today</button><button type="button" data-r="week" onclick="setDRange('week')">This week</button><button type="button" data-r="month" onclick="setDRange('month')">This month</button></div></div>
+      <div id="salesChart"></div>
+    </section>
+    <section class="pcard" data-hc="amber" id="dAlertsCard" aria-label="Business alerts">
+      <div class="pct">Business alerts</div>
+      <div id="dAlerts"></div>
+    </section>
+  </div>
+  <!-- ══ ROW 3: recent transactions + inventory overview ══ -->
+  <div id="dRow3">
+    <section class="pcard" data-hc="cyan" aria-label="Recent transactions">
+      <div class="pct">Recent transactions <button type="button" class="lnk" onclick="goP('dash2')">View all sales</button></div>
+      <div class="txwrap"><div><div class="txh"><span>Invoice</span><span>Customer</span><span>Payment</span><span class="txa">Amount</span><span>Status</span></div><div id="txList"></div></div></div>
+    </section>
+    <section class="pcard" data-hc="green" id="invOv" aria-label="Inventory overview">
+      <div class="pct">Inventory overview <button type="button" class="lnk" onclick="goP('inv')">Open stock</button></div>
+  <div class="vcw">
+    <div class="need-cost vc vc-cost" onclick="goRep('val')" style="cursor:pointer;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(16,185,129,.18);position:relative;overflow:hidden;">
+      <div style="position:absolute;bottom:-10px;right:-10px;font-size:52px;opacity:.15;">💹</div>
+      <div style="font-size:11px;color:#065f46;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Cost price</div>
+      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#064e3b;" id="stPu"><span class="cur">₹</span>0</div>
+      <div style="font-size:11px;color:#047857;margin-top:2px;font-weight:600;">Total Stock Value</div>
+    </div>
+    <div class="need-cost vc vc-sell" onclick="goRep('val')" style="cursor:pointer;background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(139,92,246,.18);position:relative;overflow:hidden;">
+      <div style="position:absolute;bottom:-10px;right:-10px;font-size:52px;opacity:.15;">💎</div>
+      <div style="font-size:11px;color:#4c1d95;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;">Selling price</div>
+      <div style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#3b0764;" id="stSe"><span class="cur">₹</span>0</div>
+      <div style="font-size:11px;color:#7c3aed;margin-top:2px;font-weight:600;">Potential Revenue</div>
+    </div>
+  </div>
+      <div id="catList"></div>
+    </section>
+  </div>
+  <!-- ══ ROW 4: best sellers, purchases, insights ══ -->
+  <div id="dRow4">
+    <section class="pcard" data-hc="indigo" aria-label="Best-selling products"><div class="pct">Best-selling products <small>Last 30 days</small></div><div id="bestList"></div></section>
+    <section class="pcard" data-hc="orange" aria-label="Recent purchases"><div class="pct">Recent purchases <button type="button" class="lnk" onclick="goP('pur')">Open purchases</button></div><div id="purList"></div></section>
+    <section class="pcard" data-hc="green" id="insCard" aria-label="Business insights"><div class="pct" id="insTitle">INSIGHTS</div><div id="insList"></div></section>
+  </div>
+
 
   <div id="homeCols">
   <!-- ══ SEARCH ══ -->
@@ -1713,12 +1850,48 @@ const KEY='mmp_v5';
 let D={};
 // ── Universal business helpers ──
 const BIZ_PRESETS={
-  general:{name:'General / Grocery',q:'grocery',icon:'🏪',showMedical:false,varLabel:'Description / Pack',units:['pcs','kg','gm','litre','ml','packet','box','dozen'],types:'GROCERY / OIL / SPICE / SNACKS'},
-  garments:{name:'Clothing & Fashion',q:'clothing',icon:'👕',showMedical:false,varLabel:'Size / Color',units:['pcs','pair','set','meter','dozen'],types:'SHIRT / PANT / SAREE / SHOES'},
-  electronics:{name:'Electronics & Mobile',q:'electronics',icon:'📱',showMedical:false,varLabel:'Model / Warranty',units:['pcs','box','set','meter'],types:'MOBILE / CHARGER / CABLE / FAN'},
-  hardware:{name:'Hardware & Paint',q:'hardware',icon:'🔧',showMedical:false,varLabel:'Size / Grade',units:['pcs','kg','litre','feet','meter','box','packet'],types:'PIPE / PAINT / TOOL / WIRE'},
-  restaurant:{name:'Restaurant / Bakery',q:'food',icon:'🍔',showMedical:false,varLabel:'Ingredients / Plate',units:['plate','pcs','cup','kg','gm','litre','box'],types:'MEAL / SNACKS / DRINKS / CAKE'},
-  cosmetics:{name:'Cosmetics & Stationery',q:'cosmetics',icon:'✨',showMedical:false,varLabel:'Shade / Details',units:['pcs','box','dozen','packet','ml'],types:'CREAM / SOAP / PERFUME / PEN'}
+  general:{name:'Grocery Store',q:'grocery',icon:'🏪',showMedical:false,varLabel:'Description / Pack',units:['pcs','kg','gm','litre','ml','packet','box','dozen'],types:'GROCERY / OIL / SPICE / SNACKS',
+    item:'Product',items:'Products',words:'Product, Sale, Supplier',expiry:true,ff:'10011111',
+    fields:['Unit (kg, gm, litre, pcs)','Barcode','Category','Reorder level','Batch and expiry'],modules:['Weight units','Expiry alerts'],widgets:['expiring30','weightSold','lowstock']},
+  garments:{name:'Clothing Store',q:'clothing',icon:'👕',showMedical:false,varLabel:'Size / Color',units:['pcs','pair','set','meter','dozen'],types:'SHIRT / PANT / SAREE / KURTI',
+    item:'Article',items:'Articles',words:'Article, Sale, Supplier',expiry:false,ff:'10011011',
+    fields:['Size / Color','Brand','Category','Barcode','Reorder level'],modules:['Size and color in the name or details'],widgets:['outstock','slow30','topcat']},
+  hardware:{name:'Hardware Store',q:'hardware',icon:'🔧',showMedical:false,varLabel:'Size / Grade',units:['pcs','kg','litre','feet','meter','box','packet'],types:'PIPE / PAINT / TOOL / WIRE',
+    item:'Item',items:'Items',words:'Item, Sale, Supplier',expiry:false,ff:'11011011',
+    fields:['Size / Grade','Specification','Measurement unit','Category','Reorder level'],modules:['Measurement units','Credit customers'],widgets:['lowstock','slow30','creditdue']},
+  food:{name:'Food Business',q:'food products',icon:'🍱',showMedical:false,varLabel:'Ingredients / Pack',units:['pcs','kg','gm','litre','packet','box','dozen'],types:'SNACKS / SWEETS / BAKERY / FROZEN',
+    item:'Item',items:'Items',words:'Item, Order, Supplier',expiry:true,ff:'10011111',
+    fields:['Ingredients / Pack','Food category','Batch and expiry','Reorder level'],modules:['Expiry alerts','Item availability'],widgets:['expiring30','lowstock','avgbill']},
+  restaurant:{name:'Restaurant',q:'food',icon:'🍔',showMedical:false,varLabel:'Ingredients / Plate',units:['plate','pcs','cup','kg','gm','litre','box'],types:'MEAL / SNACKS / DRINKS / CAKE',
+    item:'Menu item',items:'Menu items',words:'Menu item, Order, Supplier',expiry:false,ff:'01011011',
+    fields:['Menu category','Ingredients / Plate','Price','Availability'],modules:['Quick bill for orders'],widgets:['avgbill','lowstock','topcat']},
+  cosmetics:{name:'Cosmetics Store',q:'cosmetics',icon:'✨',showMedical:false,varLabel:'Shade / Details',units:['pcs','box','dozen','packet','ml'],types:'CREAM / SOAP / PERFUME / MAKEUP',
+    item:'Product',items:'Products',words:'Product, Sale, Supplier',expiry:true,ff:'11011111',
+    fields:['Brand','Shade / Variant','Batch and expiry','Barcode','Category'],modules:['Brand details','Batch and expiry alerts'],widgets:['expiring30','expired','lowstock']},
+  electronics:{name:'Electronics Store',q:'electronics',icon:'📱',showMedical:false,varLabel:'Model / Warranty',units:['pcs','box','set','meter'],types:'MOBILE / CHARGER / CABLE / FAN',
+    item:'Product',items:'Products',words:'Product, Sale, Supplier',expiry:false,ff:'11011011',
+    fields:['Model / Warranty','Brand','Specification','Barcode','Category'],modules:['Warranty in the details'],widgets:['outstock','slow30','creditdue']},
+  pharmacy:{name:'Pharmacy',q:'medicine',icon:'💊',showMedical:true,varLabel:'Company / Manufacturer',units:['strip','tablet','bottle','pcs','box','tube','ml'],types:'TABLET / SYRUP / INJECTION / OINTMENT',
+    item:'Medicine',items:'Medicines',words:'Medicine, Bill, Supplier',expiry:true,ff:'11111111',
+    fields:['Composition','Dose (adult / child)','Batch number','Expiry date','MRP'],modules:['Dose and composition','Batch and expiry alerts','MRP'],widgets:['expiring30','expired','lowstock']},
+  stationery:{name:'Stationery Store',q:'stationery',icon:'✏️',showMedical:false,varLabel:'Brand / Size',units:['pcs','pack','dozen','box','ream','set'],types:'PEN / NOTEBOOK / PAPER / FILE',
+    item:'Product',items:'Products',words:'Product, Sale, Supplier',expiry:false,ff:'10011011',
+    fields:['Brand / Size','Pack and loose units','Barcode','Category'],modules:['Pack and loose units'],widgets:['lowstock','slow30','avgbill']},
+  footwear:{name:'Footwear Store',q:'footwear',icon:'👟',showMedical:false,varLabel:'Size / Color',units:['pair','pcs','set','box'],types:'SPORTS / SANDAL / FORMAL / KIDS',
+    item:'Article',items:'Articles',words:'Article, Sale, Supplier',expiry:false,ff:'10011011',
+    fields:['Size / Color','Brand','Category','Barcode','Reorder level'],modules:['Size and color in the name or details'],widgets:['outstock','slow30','topcat']},
+  furniture:{name:'Furniture Store',q:'furniture',icon:'🛋️',showMedical:false,varLabel:'Material / Size',units:['pcs','set','sqft','meter'],types:'SOFA / BED / TABLE / CHAIR',
+    item:'Item',items:'Items',words:'Item, Sale, Supplier',expiry:false,ff:'11011011',
+    fields:['Material / Size','Specification','Category','Reorder level'],modules:['Credit and advance payments'],widgets:['creditdue','slow30','lowstock']},
+  wholesale:{name:'Wholesale Business',q:'wholesale',icon:'🏭',showMedical:false,varLabel:'Pack / Details',units:['pcs','kg','box','bag','carton','dozen','packet'],types:'RICE / OIL / SUGAR / GENERAL',
+    item:'Product',items:'Products',words:'Product, Order, Supplier',expiry:false,ff:'10011111',
+    fields:['Pack size / Details','Batch','Category','Reorder level'],modules:['Credit customers','Purchase orders'],widgets:['creditdue','avgbill','lowstock']},
+  retail:{name:'General Retail',q:'retail',icon:'🛍️',showMedical:false,varLabel:'Description / Pack',units:['pcs','kg','gm','litre','packet','box','dozen'],types:'GENERAL / HOME / GIFTS / OTHER',
+    item:'Product',items:'Products',words:'Product, Sale, Supplier',expiry:false,ff:'10011011',
+    fields:['Description / Pack','Barcode','Category','Reorder level'],modules:[],widgets:['lowstock','slow30','avgbill']},
+  other:{name:'Other Business',q:'goods',icon:'📦',showMedical:false,varLabel:'Details',units:['pcs','kg','gm','litre','packet','box','dozen','meter'],types:'CATEGORY',
+    item:'Item',items:'Items',words:'Item, Sale, Supplier',expiry:false,ff:'10011011',
+    fields:['Details','Category','Barcode','Reorder level'],modules:[],widgets:['lowstock','avgbill','creditdue']}
 };
 // Default stays "pharmacy" so existing data and the Disease tab keep working
 function getBizType(){var t=LS.getItem('bizType');return (t&&BIZ_PRESETS[t])?t:'general';}
@@ -1998,7 +2171,7 @@ function renderDash(){
   if(!Array.isArray(D.custs))D.custs=[];
   if(!Array.isArray(D.purs))D.purs=[];
   const td=localToday();
-  const todSales=D.bills.filter(b=>b.dt===td).reduce((s,b)=>s+b.tot,0);
+  const todSales=D.bills.filter(b=>b.dt===td&&!b.void).reduce((s,b)=>s+b.tot,0);
   const now=new Date(),nym=now.getFullYear()*12+now.getMonth();
   const low=D.prods.filter(p=>p.qt>0&&p.qt<=p.ro).length;
   const expw=D.prods.filter(p=>{if(!p.ex)return false;const[y,m]=p.ex.split('-').map(Number);return(y*12+m)-nym<=3;}).length;
@@ -3709,7 +3882,7 @@ function renderDash2(){
   const td=localToday();
   const monStart=new Date();monStart.setDate(1);
   const monStr=_ymd(monStart);
-  const todSales=D.bills.filter(b=>b.dt===td).reduce((s,b)=>s+b.tot,0);
+  const todSales=D.bills.filter(b=>b.dt===td&&!b.void).reduce((s,b)=>s+b.tot,0);
   const monSales=D.bills.filter(b=>b.dt>=monStr).reduce((s,b)=>s+b.tot,0);
   const totSales=D.bills.reduce((s,b)=>s+b.tot,0);
   const sumEl=document.getElementById('dash2Summary');
@@ -5536,6 +5709,7 @@ var bsItemOverrides={};
       setPg.insertBefore(card,setPg.firstChild);
       document.getElementById('bizTypeSel').value=getBizType();
       document.getElementById('shopCurSel').value=getCur().trim();
+      if(window.renderBizConfig)window.renderBizConfig();
     }
     var dash2=document.getElementById('pg-dash2');
     if(dash2 && !document.getElementById('expCard')){
@@ -8019,6 +8193,265 @@ wrapPerm('pur',['openPurForProd','placeOosOrder','deleteWholesaler']);
 wrapPerm('cost',['exportStockExcel','exportPDF']);
 boot();
 
+</script>
+<script id="homeProJs">
+/* MyShop Home dashboard + Business Configuration (loaded after the main script) */
+(function(){
+  'use strict';
+  var ORDER=['general','garments','hardware','food','restaurant','cosmetics','electronics','pharmacy','stationery','footwear','furniture','wholesale','retail','other'];
+  var FF_IDS=['fg-company','fg-uses','fg-dose','fg-reorder','fg-mrp','fg-batch','fg-image','fg-ptype'];
+  var rangeSel='today';
+  var bzSel=null;
+
+  function $id(i){return document.getElementById(i);}
+  function esc(s){return (typeof _ea==='function')?_ea(s):String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function cur(){return (typeof getCur==='function')?getCur():'₹';}
+  function money(n){n=Number(n)||0;return cur()+n.toLocaleString('en-IN',{maximumFractionDigits:0});}
+  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function baseDate(){var t=localToday().split('-').map(Number);return new Date(t[0],t[1]-1,t[2]);}
+  function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+  function hourOf(tm){var m=/^(\d{1,2}):(\d{2})\s*(am|pm)?/i.exec(tm||'');if(!m)return null;var h=+m[1],ap=(m[3]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return h;}
+  function bills(){return (D.bills||[]).filter(function(b){return b&&!b.void&&b.tot>=0;});}
+  function sumOn(list,from,to){return list.filter(function(b){return b.dt>=from&&b.dt<=to;}).reduce(function(s,b){return s+(+b.tot||0);},0);}
+  function nowMonthIdx(){var n=new Date();return n.getFullYear()*12+n.getMonth();}
+  function monthsAhead(p){if(!p.ex)return null;var a=String(p.ex).split('-').map(Number);if(!a[0]||!a[1])return null;return (a[0]*12+a[1])-nowMonthIdx();}
+  function biz(){return getBiz();}
+
+  /* ---------- insights (all computed from real data) ---------- */
+  var INSIGHTS={
+    expiring30:{label:'Expiring within 3 months',get:function(){var n=(D.prods||[]).filter(function(p){var d=monthsAhead(p);return d!==null&&d>=0&&d<=3&&p.qt>0;}).length;return {v:n+(n===1?' item':' items'),go:'inv'};}},
+    expired:{label:'Expired stock',get:function(){var n=(D.prods||[]).filter(function(p){var d=monthsAhead(p);return d!==null&&d<0&&p.qt>0;}).length;return {v:n+(n===1?' item':' items'),go:'inv'};}},
+    lowstock:{label:'Low stock',get:function(){var n=(D.prods||[]).filter(function(p){return p.qt>0&&p.qt<=p.ro;}).length;return {v:n+(n===1?' item':' items'),go:'inv'};}},
+    outstock:{label:'Out of stock',get:function(){var n=(D.prods||[]).filter(function(p){return p.qt===0;}).length;return {v:n+(n===1?' item':' items'),go:'inv'};}},
+    slow30:{label:'No sale in 30 days',get:function(){
+      var from=ymd(addDays(baseDate(),-30)),sold={};
+      bills().forEach(function(b){if(b.dt>=from)(b.it||[]).forEach(function(l){sold[l.pid||l.n]=1;sold[l.n]=1;});});
+      var n=(D.prods||[]).filter(function(p){return p.qt>0&&!sold[p.id]&&!sold[p.n];}).length;
+      return {v:n+(n===1?' item':' items'),go:'inv'};}},
+    weightSold:{label:'Sold by weight today',get:function(){
+      var td=localToday(),kg=0;
+      bills().filter(function(b){return b.dt===td;}).forEach(function(b){(b.it||[]).forEach(function(l){var u=String(l.unit||'').toLowerCase();if(u==='kg')kg+=+l.qt||0;else if(u==='gm'||u==='g')kg+=(+l.qt||0)/1000;});});
+      return {v:(Math.round(kg*10)/10)+' kg',go:'dash2'};}},
+    creditdue:{label:'Customer dues',get:function(){var t=(typeof getUnpaidCreditInfo==='function'?getUnpaidCreditInfo():[]).reduce(function(s,b){return s+(+b.tot||0);},0);return {v:money(t),go:'cust'};}},
+    avgbill:{label:'Average bill today',get:function(){var td=localToday(),l=bills().filter(function(b){return b.dt===td;});var t=l.reduce(function(s,b){return s+b.tot;},0);return {v:l.length?money(t/l.length):'No bills yet',go:'dash2'};}},
+    topcat:{label:'Top category this month',get:function(){
+      var from=ymd(addDays(baseDate(),-30)),m={},pm={};
+      (D.prods||[]).forEach(function(p){pm[p.id]=p.ptype||'';});
+      bills().forEach(function(b){if(b.dt>=from)(b.it||[]).forEach(function(l){var c=l.ptype||pm[l.pid]||'';if(c)m[c]=(m[c]||0)+(+l.qt||0)*(+l.pr||0);});});
+      var best=Object.keys(m).sort(function(a,b){return m[b]-m[a];})[0];
+      return {v:best||'No categories yet',go:'inv'};}}
+  };
+
+  /* ---------- sales series for the analytics chart ---------- */
+  function series(range){
+    var list=bills(),b0=baseDate(),i,labels=[],vals=[],prev=0,td=ymd(b0);
+    if(range==='today'){
+      var h0=8,h1=20,ys=ymd(addDays(b0,-1));
+      for(i=h0;i<=h1;i++){labels.push((i%12||12)+(i<12?' AM':' PM'));vals.push(0);}
+      list.filter(function(b){return b.dt===td;}).forEach(function(b){var h=hourOf(b.tm);if(h===null)h=h0;h=Math.min(Math.max(h,h0),h1);vals[h-h0]+=+b.tot||0;});
+      prev=sumOn(list,ys,ys);
+      return {labels:labels,vals:vals,prev:prev,total:vals.reduce(function(a,c){return a+c;},0),prevText:'vs yesterday',title:'Sales by hour, today'};
+    }
+    var n=range==='week'?7:30,names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],idx={};
+    for(i=n-1;i>=0;i--){var d=addDays(b0,-i);idx[ymd(d)]=vals.length;labels.push(range==='week'?names[d.getDay()]:String(d.getDate()));vals.push(0);}
+    list.forEach(function(b){if(idx[b.dt]!==undefined)vals[idx[b.dt]]+=+b.tot||0;});
+    prev=sumOn(list,ymd(addDays(b0,-(2*n-1))),ymd(addDays(b0,-n)));
+    return {labels:labels,vals:vals,prev:prev,total:vals.reduce(function(a,c){return a+c;},0),prevText:range==='week'?'vs previous 7 days':'vs previous 30 days',title:range==='week'?'Sales by day, last 7 days':'Sales by day, last 30 days'};
+  }
+  function pct(now,prev){if(!prev)return null;return Math.round((now-prev)/prev*1000)/10;}
+  function cmpHtml(now,prev,txt){
+    var p=pct(now,prev);
+    if(p===null)return '<span class="cmpn">No earlier sales to compare</span>';
+    var up=p>=0;
+    return '<span class="cmp '+(up?'up':'dn')+'">'+(up?'▲ ':'▼ ')+Math.abs(p)+'%</span> <span class="cmpn">'+txt+'</span>';
+  }
+  function chartSvg(s){
+    var n=s.vals.length,W=640,H=210,max=Math.max.apply(null,s.vals.concat([1])),pts=[],i;
+    for(i=0;i<n;i++)pts.push([Math.round(i*W/(n-1)*10)/10,Math.round((H-14-(s.vals[i]/max)*(H-34))*10)/10]);
+    var line=pts.map(function(p,k){return (k?'L':'M')+p[0]+' '+p[1];}).join(' ');
+    var area=line+' L'+W+' '+H+' L0 '+H+' Z';
+    var colW=W/n,hit='';
+    for(i=0;i<n;i++)hit+='<rect x="'+Math.round((i*colW-colW/2)*10)/10+'" y="0" width="'+Math.round(colW*10)/10+'" height="'+H+'" fill="transparent"><title>'+esc(s.labels[i]+': '+money(s.vals[i]))+'</title></rect>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" class="chsv" role="img" aria-label="'+esc(s.title)+'"><defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a6fe8" stop-opacity=".30"/><stop offset="1" stop-color="#1a6fe8" stop-opacity="0"/></linearGradient></defs>'
+      +'<path d="M0 52H'+W+' M0 105H'+W+' M0 158H'+W+'" stroke="currentColor" stroke-opacity=".12" fill="none"/><path d="'+area+'" fill="url(#chg)"/><path d="'+line+'" fill="none" stroke="#1a6fe8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'+hit+'</svg>';
+  }
+
+  /* ---------- render ---------- */
+  function setText(id,t){var e=$id(id);if(e)e.textContent=t;}
+  function renderPro(){
+    if(!D||!Array.isArray(D.bills))return;
+    var bz=biz(),td=localToday(),b0=baseDate(),ys=ymd(addDays(b0,-1));
+    var all=bills(),todayL=all.filter(function(b){return b.dt===td;}),yestL=all.filter(function(b){return b.dt===ys;});
+    var prods=D.prods||[];
+
+    // greeting
+    var hr=new Date().getHours(),g=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+    setText('pgGreetH',g+', '+getShopName());
+    setText('pgGreetS',new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. Here is your shop at a glance.');
+
+    // hero comparison + expiry pill only for types that use expiry
+    var tS=todayL.reduce(function(s,b){return s+b.tot;},0),yS=yestL.reduce(function(s,b){return s+b.tot;},0);
+    var hc=$id('heroCmp');if(hc)hc.innerHTML=cmpHtml(tS,yS,'vs yesterday');
+    var ep=$id('heroExpPill');if(ep)ep.style.display=bz.expiry?'':'none';
+
+    // terminology
+    setText('qaNewLbl','New '+bz.items);
+    setText('kProdLbl','Total '+bz.items.toLowerCase());
+
+    // KPI tiles
+    setText('kBillsV',String(todayL.length));
+    var diff=todayL.length-yestL.length;
+    setText('kBillsS',yestL.length||todayL.length?(diff===0?'Same as yesterday':(diff>0?'▲ '+diff+' more than yesterday':'▼ '+(-diff)+' fewer than yesterday')):'No bills yet');
+    setText('kProdV',String(prods.length));
+    var inStock=prods.filter(function(p){return p.qt>0;}).length;
+    setText('kProdS',inStock+' in stock');
+    var low=prods.filter(function(p){return p.qt>0&&p.qt<=p.ro;}).length,out=prods.filter(function(p){return p.qt===0;}).length;
+    var exps=bz.expiry?prods.filter(function(p){var d=monthsAhead(p);return d!==null&&d>=0&&d<=3;}).length:0;
+    setText('kAlertV',String(low+out+exps));
+    setText('kAlertS',low+' low · '+out+' out'+(bz.expiry?' · '+exps+' expiring':''));
+    var dues=(typeof getUnpaidCreditInfo==='function')?getUnpaidCreditInfo().length:0;
+    var bc=$id('hdBellCount');if(bc){var tot=low+out+exps+(dues?1:0);bc.textContent=tot>99?'99+':String(tot);bc.style.display=tot?'':'none';}
+
+    // analytics
+    var s=series(rangeSel);
+    var ch=$id('salesChart');
+    if(ch){
+      if(!s.total){ch.innerHTML='<div class="empty" style="padding:48px 10px;text-align:center;color:var(--TXL);font-size:13px;">No sales in this period yet.</div>';}
+      else{
+        var step=Math.ceil(s.labels.length/7),lb='';
+        s.labels.forEach(function(l,k){lb+='<span>'+(k%step===0?esc(l):'')+'</span>';});
+        ch.innerHTML=chartSvg(s)+'<div class="chlb">'+lb+'</div>';
+      }
+    }
+    setText('salesTotal',money(s.total));
+    var sc=$id('salesCmp');if(sc)sc.innerHTML=cmpHtml(s.total,s.prev,s.prevText);
+    setText('salesTitle',s.title);
+    document.querySelectorAll('#salesRange button').forEach(function(b){b.classList.toggle('on',b.dataset.r===rangeSel);b.setAttribute('aria-pressed',b.dataset.r===rangeSel?'true':'false');});
+
+    // recent transactions
+    var tx=$id('txList');
+    if(tx){
+      var rec=all.slice().sort(function(a,b){return (b.dt+(b.tm||'')).localeCompare(a.dt+(a.tm||''))||0;}).slice(0,6);
+      rec=all.slice(-6).reverse();
+      tx.innerHTML=rec.length?rec.map(function(b){
+        var pay={cash:'Cash',upi:'UPI',split:'Cash + UPI',credit:'On credit'}[b.pay]||'Other',due=b.pay==='credit';
+        return '<div class="txr"><span class="txi">'+esc(b.id)+'</span><span class="txc">'+esc(b.cn||'Walk-in customer')+'</span><span class="txp">'+pay+'</span><span class="txa">'+money(b.tot)+'</span><span><i class="bdg '+(due?'w':'s')+'">'+(due?'Due':'Paid')+'</i></span></div>';
+      }).join(''):'<div class="empty" style="padding:22px 6px;color:var(--TXL);font-size:13px;">No bills yet. Make your first sale to see it here.</div>';
+    }
+
+    // inventory overview: categories by stock value
+    var cats={},tv=0;
+    prods.forEach(function(p){var c=p.ptype||'Uncategorised',v=(+p.qt||0)*(+p.se||0);cats[c]=cats[c]||{n:0,v:0};cats[c].n++;cats[c].v+=v;tv+=v;});
+    var keys=Object.keys(cats).sort(function(a,b){return cats[b].v-cats[a].v;}).slice(0,5),cols=['#1a6fe8','#d97706','#15803d','#7c3aed','#0e837a'];
+    var cl=$id('catList');
+    if(cl)cl.innerHTML=keys.length?keys.map(function(k,i){var w=tv?Math.max(3,Math.round(cats[k].v/tv*100)):3;return '<div class="catr"><div class="catn"><span>'+esc(k)+'</span><span>'+cats[k].n+(cats[k].n===1?' item':' items')+' · '+money(cats[k].v)+'</span></div><div class="catb"><i style="width:'+w+'%;background:'+cols[i%cols.length]+'"></i></div></div>';}).join(''):'<div class="empty" style="padding:14px 4px;color:var(--TXL);font-size:13px;">No products yet. Add one to see your stock here.</div>';
+
+    // best sellers (last 30 days)
+    var from=ymd(addDays(b0,-30)),m={};
+    all.forEach(function(b){if(b.dt>=from)(b.it||[]).forEach(function(l){var k=l.n||'Item';m[k]=(m[k]||0)+(+l.qt||0);});});
+    var top=Object.keys(m).sort(function(a,b){return m[b]-m[a];}).slice(0,5);
+    var bl=$id('bestList');
+    if(bl)bl.innerHTML=top.length?top.map(function(k,i){return '<div class="rkr"><span class="rk">'+(i+1)+'</span><span class="rkn">'+esc(k)+'</span><span class="rkq">'+(Math.round(m[k]*100)/100)+' sold</span></div>';}).join(''):'<div class="empty" style="padding:14px 4px;color:var(--TXL);font-size:13px;">No sales in the last 30 days.</div>';
+
+    // recent purchases
+    var pb=(D.pbills||[]).slice(-4).reverse(),pl=$id('purList');
+    if(pl)pl.innerHTML=pb.length?pb.map(function(p){return '<div class="rkr"><span class="rkn"><b>'+esc(p.sup||'Supplier')+'</b><small>'+esc(typeof fdt==='function'?fdt(p.dt):p.dt)+'</small></span><span class="rkq">'+money(p.tot)+'</span></div>';}).join(''):'<div class="empty" style="padding:14px 4px;color:var(--TXL);font-size:13px;">No purchases recorded yet.</div>';
+
+    // business-specific insights
+    var il=$id('insList'),it=$id('insTitle');
+    if(it)it.textContent=bz.name.toUpperCase()+' INSIGHTS';
+    if(il)il.innerHTML=bz.widgets.map(function(k){var d=INSIGHTS[k];if(!d)return '';var r=d.get();return '<button class="insb" onclick="goP(\''+r.go+'\')"><span>'+esc(d.label)+'</span><b>'+esc(r.v)+'</b></button>';}).join('');
+  }
+  window.renderDashPro=renderPro;
+  window.setDRange=function(r){rangeSel=r;renderPro();};
+
+  var _rd=window.renderDash||renderDash;
+  renderDash=function(){_rd.apply(this,arguments);try{renderPro();}catch(e){console.error('renderDashPro',e);}};
+
+  /* ---------- header: search, bell, new sale ---------- */
+  window.hdSearch=function(ev){
+    if(ev)ev.preventDefault();
+    var q=($id('hdSearch').value||'').trim();
+    goP('inv');
+    var s=$id('invSrch');if(s){s.value=q;try{renderInv();}catch(e){}}
+    return false;
+  };
+  window.hdBell=function(){goP('dash');var c=$id('dAlertsCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});};
+
+  /* ---------- Business Configuration ---------- */
+  function applyFF(type){
+    var p=BIZ_PRESETS[type];if(!p)return;
+    FF_IDS.forEach(function(id,i){
+      var on=p.ff.charAt(i)==='1';
+      LS.setItem('ff_'+id,on?'1':'0');
+      var el=$id(id);if(el)el.style.display=on?'':'none';
+      var cb=$id('tog-'+id);if(cb)cb.checked=on;
+      var tr=$id('togtr-'+id);
+      if(tr){tr.style.background=on?'var(--GRN)':'var(--BD)';var k=tr.querySelector('span');if(k)k.style.transform=on?'translateX(20px)':'translateX(0)';}
+    });
+  }
+  var _abm=window.applyBusinessMode;
+  window.applyBusinessMode=function(type,silent){
+    if(typeof _abm==='function')_abm(type,silent);
+    if(type&&!silent)applyFF(type);
+    if(type)LS.setItem('bizSet','1');
+    try{renderBizConfig();}catch(e){}
+    try{renderDash();}catch(e){}
+  };
+
+  function bzButtons(sel,curT){
+    return ORDER.map(function(k){var p=BIZ_PRESETS[k];return '<button type="button" class="bzb'+(k===sel?' on':'')+'" aria-pressed="'+(k===sel)+'" onclick="bzPick(\''+k+'\')"><span class="bzi">'+p.icon+'</span><span>'+esc(p.name)+'</span>'+(k===curT?'<em>Current</em>':'')+'</button>';}).join('');
+  }
+  function chips(list,cls){return list.length?list.map(function(x){return '<span class="bzc '+(cls||'')+'">'+esc(x)+'</span>';}).join(''):'<span class="bzc n">Core modules only</span>';}
+  function bzPreview(k){
+    var p=BIZ_PRESETS[k],wl=p.widgets.map(function(w){return INSIGHTS[w]?INSIGHTS[w].label:w;});
+    return '<div class="bzt">What '+esc(p.name)+' sets up</div>'
+      +'<div class="bzr"><label>Wording</label><div>'+esc(p.words)+'</div></div>'
+      +'<div class="bzr"><label>Product fields</label><div>'+chips(p.fields)+'</div></div>'
+      +'<div class="bzr"><label>Extra modules</label><div>'+chips(p.modules,'m')+'</div></div>'
+      +'<div class="bzr"><label>Home widgets</label><div>'+chips(wl,'w')+'</div></div>';
+  }
+  function renderBizConfig(){
+    var card=$id('bizConfigCard');if(!card)return;
+    var curT=getBizType();if(!bzSel||!BIZ_PRESETS[bzSel])bzSel=curT;
+    card.innerHTML='<div class="ct">🏢 Business Configuration</div>'
+      +'<div class="fr"><div class="fg"><label class="fl">Currency</label><select class="fs" id="shopCurSel" onchange="changeShopCurrency(this.value)"><option value="₹">₹ (INR)</option><option value="Tk">Tk (BDT)</option><option value="$">$ (USD)</option></select></div></div>'
+      +'<label class="fl" style="margin-top:6px;">Business type</label><div class="bzg" id="bzGrid">'+bzButtons(bzSel,curT)+'</div>'
+      +'<div class="bzp" id="bzPrev">'+bzPreview(bzSel)+'</div>'
+      +'<div class="bzs"><b>Switching is safe.</b> Your products, bills, customers, suppliers and history are never deleted. Form fields a type does not use are hidden, not removed.</div>'
+      +'<label class="bzk"><input type="checkbox" id="bzBk" checked> Download a backup first (recommended)</label>'
+      +'<button type="button" class="btn" id="bzApply" onclick="bzApply()"'+(bzSel===curT?' disabled':'')+'>'+(bzSel===curT?'This is your current business type':'Change to '+esc(BIZ_PRESETS[bzSel].name))+'</button>';
+    var cs=$id('shopCurSel');if(cs)cs.value=getCur().trim();
+  }
+  window.renderBizConfig=renderBizConfig;
+  window.bzPick=function(k){bzSel=k;renderBizConfig();};
+  window.bzApply=function(){
+    var k=bzSel,p=BIZ_PRESETS[k];if(!p||k===getBizType())return;
+    var bk=$id('bzBk')&&$id('bzBk').checked;
+    _ask('Change business type to '+p.name+'? Your data stays as it is. Form fields, units and Home widgets change to match this type.','Change type',function(){
+      if(bk){try{backupData();}catch(e){}}
+      applyBusinessMode(k);
+      toast('✅ Business type: '+p.name);
+    });
+  };
+
+  /* ---------- first-run question ---------- */
+  function firstRun(){
+    if(LS.getItem('bizSet')==='1'||document.querySelector('.askov'))return;
+    var o=document.createElement('div');o.className='askov';o.id='bzFirst';
+    o.innerHTML='<div class="askbox bzfirst" role="dialog" aria-modal="true" aria-label="What kind of business do you run?"><h2>What kind of business do you run?</h2><p>MyShop sets up product fields, units and your Home page for it. You can change this later in Settings.</p><div class="bzg">'+ORDER.map(function(k){var p=BIZ_PRESETS[k];return '<button type="button" class="bzb" onclick="bzFirstPick(\''+k+'\')"><span class="bzi">'+p.icon+'</span><span>'+esc(p.name)+'</span></button>';}).join('')+'</div><div class="fr"><button type="button" class="btn btn-ghost" onclick="bzFirstSkip()">Skip for now</button></div></div>';
+    document.body.appendChild(o);
+  }
+  window.bzFirstPick=function(k){var o=$id('bzFirst');if(o)o.remove();applyBusinessMode(k);};
+  window.bzFirstSkip=function(){var o=$id('bzFirst');if(o)o.remove();LS.setItem('bizSet','1');};
+
+  function boot(){
+    try{renderBizConfig();}catch(e){}
+    try{renderPro();}catch(e){console.error(e);}
+    setTimeout(firstRun,1200);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0);});else setTimeout(boot,0);
+})();
 </script>
 </body>
 </html>
